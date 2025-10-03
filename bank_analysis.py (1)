@@ -1,0 +1,28 @@
+# Transaction volumes (4 branches × 6 months)
+transactions = [
+    [120, 135, 150, 160, 170, 180],  # Branch 1
+    [200, 210, 190, 220, 230, 240],  # Branch 2
+    [90, 100, 95, 105, 110, 115],    # Branch 3
+    [300, 320, 310, 330, 340, 350]   # Branch 4
+]
+
+# 2. Total transactions per branch
+total_per_branch = [sum(branch) for branch in transactions]
+print("Total transactions per branch:", total_per_branch)
+
+# 3. Branch with highest total transactions
+highest_branch = total_per_branch.index(max(total_per_branch)) + 1
+print("Branch with highest transactions: Branch", highest_branch)
+
+# 4. Average monthly transaction volume across all branches
+months = len(transactions[0])
+average_monthly = [sum(transactions[r][c] for r in range(4)) / 4 for c in range(months)]
+print("Average monthly transactions across all branches:", average_monthly)
+
+# 5. Reshape into 3×8
+flat = [val for row in transactions for val in row]  # flatten to 1D
+reshaped = [flat[i:i+8] for i in range(0, len(flat), 8)]
+print("Reshaped array (3×8):", reshaped)
+
+# Explanation: The reshaped array still has 24 elements, 
+# but the rows/columns no longer represent branches vs months directly.
